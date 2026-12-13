@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practical Medical Biochemistry Exam (40 MCQs + 20 True/False)</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1e6cb3;
+      --primary-bg: #eef5fc;
+      --accent: #0d9488;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #f59e0b;
+      --warning-bg: #fef3c7;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-bg);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid #cde0f5;
+      transition: all 0.3s ease;
+    }
+
+    .timer-box.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .screen {
+      display: none;
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .start-card {
+      max-width: 680px;
+      margin: 40px auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .start-card h2 {
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .start-card > p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .info-item {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .info-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topics-list {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .topics-list h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .topics-list ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .topics-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .btn-flag {
+      background: var(--warning-bg);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .btn-flag.active {
+      background: var(--warning);
+      color: white;
+      border-color: var(--warning);
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background: #0f766e;
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
+    }
+
+    .q-badges {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .q-type-badge {
+      background: var(--primary-bg);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .q-topic {
+      background: var(--bg);
+      color: var(--muted);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .q-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .options-list.tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: white;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary-light);
+      background: #f8fbff;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: white;
+    }
+
+    .q-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sidebar-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 84px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sidebar-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      background: var(--bg);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 18px;
+    }
+
+    .q-dot {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--text);
+    }
+
+    .q-dot.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.25);
+    }
+
+    .q-dot.answered {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .q-dot.flagged::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--warning);
+      border-radius: 50%;
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      border: 1.5px solid white;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-sample {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .results-header {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--primary-bg);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 18px auto;
+    }
+
+    .score-circle strong {
+      font-size: 30px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .topic-stat-card {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .topic-stat-card h4 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .topic-stat-card .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .review-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+    }
+
+    .review-card.correct {
+      border-left-color: var(--success);
+    }
+
+    .review-card.wrong {
+      border-left-color: var(--danger);
+    }
+
+    .review-opt {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .review-opt.is-correct {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .review-opt.is-wrong {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #334155;
+      border: 1px solid var(--border);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-box h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-card {
+        position: static;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .topics-list ul {
+        grid-template-columns: 1fr;
+      }
+      .options-list.tf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">BC</div>
+      <div class="brand-title">
+        <h1>Practical Medical Biochemistry</h1>
+        <p>Clinical Chemistry &amp; Laboratory Practice Assessment</p>
+      </div>
+    </div>
+    <div class="timer-box" id="timerBox" style="display: none;">
+      <span>⏱</span>
+      <span id="timerDisplay">40:00</span>
+    </div>
+  </header>
+
+  <main id="startScreen" class="screen active">
+    <div class="start-card">
+      <span class="badge">Practical Examination</span>
+      <h2>Medical Biochemistry &amp; Lab Practice</h2>
+      <p>Comprehensive assessment covering laboratory safety, specimen collection, urinalysis, clinical instrumentation, and colorimetric determination of glucose and cholesterol.</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>60</strong>
+          <span>40 MCQ + 20 T/F</span>
+        </div>
+        <div class="info-item">
+          <strong>40 Min</strong>
+          <span>Time Limit</span>
+        </div>
+        <div class="info-item">
+          <strong>Mixed</strong>
+          <span>MCQ &amp; True/False</span>
+        </div>
+      </div>
+
+      <div class="topics-list">
+        <h4>Exam Syllabus Coverage</h4>
+        <ul>
+          <li>Glucose Estimation (15 Qs)</li>
+          <li>Lab Safety &amp; Specimens (20 Qs)</li>
+          <li>Cholesterol Determination (10 Qs)</li>
+          <li>Laboratory Instruments (15 Qs)</li>
+        </ul>
+      </div>
+
+      <div class="form-group">
+        <label for="studentName">Student Name (Optional)</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off" />
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="startExam()">Start Examination</button>
+    </div>
+  </main>
+
+  <main id="examScreen" class="screen">
+    <div class="exam-layout">
+      <section class="question-card">
+        <div class="q-header">
+          <span class="q-number" id="qNumberLabel">Question 1 of 60</span>
+          <div class="q-badges">
+            <span class="q-type-badge" id="qTypeLabel">MCQ</span>
+            <span class="q-topic" id="qTopicLabel">Topic</span>
+          </div>
+        </div>
+
+        <div class="q-text" id="qText">Question text loads here...</div>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div class="q-controls">
+          <button class="btn btn-flag" id="flagBtn" onclick="toggleFlag()">
+            <span>⚑</span> <span id="flagBtnText">Flag for Review</span>
+          </button>
+
+          <div class="nav-btns">
+            <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">← Previous</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar-card">
+        <div class="sidebar-header">
+          <h3>Question Navigator</h3>
+          <span id="answeredCounter" style="font-size: 13px; font-weight: 700; color: var(--primary);">0/60</span>
+        </div>
+
+        <div class="progress-stats">
+          <span>Answered: <strong id="statAnswered">0</strong></span>
+          <span>Remaining: <strong id="statRemaining">60</strong></span>
+          <span>Flagged: <strong id="statFlagged">0</strong></span>
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+          <button class="filter-btn" onclick="setFilter('answered', this)">Done</button>
+          <button class="filter-btn" onclick="setFilter('unanswered', this)">Left</button>
+          <button class="filter-btn" onclick="setFilter('flagged', this)">Flagged</button>
+        </div>
+
+        <div class="q-grid" id="navigatorGrid"></div>
+
+        <div class="legend">
+          <span><i class="dot-sample" style="background: var(--primary);"></i> Answered</span>
+          <span><i class="dot-sample" style="border: 1.5px solid var(--border);"></i> Unanswered</span>
+          <span><i class="dot-sample" style="background: var(--warning); border-radius: 50%;"></i> Flagged</span>
+        </div>
+
+        <button class="btn btn-submit btn-block" onclick="openSubmitModal()">Submit Exam</button>
+      </aside>
+    </div>
+  </main>
+
+  <main id="resultsScreen" class="screen">
+    <div class="results-header">
+      <span class="badge" id="resultStatusBadge">Exam Completed</span>
+      <h2 id="resultStudentName">Candidate Performance Report</h2>
+      <p id="resultTimeSpent" style="color: var(--muted); font-size: 14px;"></p>
+
+      <div class="score-circle">
+        <strong id="finalScoreText">0/60</strong>
+        <span id="finalPercentText">0%</span>
+      </div>
+
+      <div class="breakdown-grid" id="topicBreakdown"></div>
+
+      <div style="margin-top: 24px;">
+        <button class="btn btn-primary" onclick="location.reload()">Retake Examination</button>
+      </div>
+    </div>
+
+    <div class="review-controls">
+      <h3>Detailed Answer Review</h3>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-outline" onclick="renderReview('all')">All (60)</button>
+        <button class="btn btn-outline" onclick="renderReview('wrong')">Incorrect Only</button>
+        <button class="btn btn-outline" onclick="renderReview('flagged')">Flagged</button>
+      </div>
+    </div>
+
+    <div id="reviewContainer"></div>
+  </main>
+
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal-box">
+      <h3>Submit Examination?</h3>
+      <p id="modalSummaryText">Are you sure you want to finish and submit your answers?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeSubmitModal()">Continue Exam</button>
+        <button class="btn btn-submit" onclick="finishExam()">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "Which enzyme in the working reagent specifically oxidizes the aldehyde group of D-glucose during colorimetric estimation?",
+        options: ["Peroxidase", "Glucose oxidase", "Hexokinase", "Enolase"],
+        answer: 1,
+        explanation: "Glucose oxidase selectively oxidizes the aldehyde group of D-glucose into gluconic acid and hydrogen peroxide (H2O2)."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "Sodium fluoride is added to blood collection tubes for glucose testing at a concentration of 3 mg/mL primarily to:",
+        options: [
+          "Chelate calcium ions to prevent clotting",
+          "Inhibit glycolysis by inactivating enolase",
+          "Activate glucose oxidase in vitro",
+          "Prevent hemolysis of erythrocytes"
+        ],
+        answer: 1,
+        explanation: "Sodium fluoride (3 mg/mL) acts as an antiglycolytic agent by inhibiting the glycolytic enzyme enolase."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "In the peroxidase-coupled glucose reaction, hydrogen peroxide reacts with phenol and which chromogen to form a red quinoneimine dye?",
+        options: ["Ferric chloride", "4-aminoantipyrine", "Glacial acetic acid", "Sodium citrate"],
+        answer: 1,
+        explanation: "Peroxidase breaks down H2O2, and the oxidation product of phenol condenses with 4-aminoantipyrine to produce a red quinoneimine product."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "What is the standard concentration of the glucose standard solution used in the colorimetric glucose assay?",
+        options: ["50 mg/dL (2.78 mmol/L)", "100 mg/dL (5.56 mmol/L)", "126 mg/dL (7.0 mmol/L)", "200 mg/dL (11.1 mmol/L)"],
+        answer: 1,
+        explanation: "The glucose standard concentration is 100 mg/dL, which corresponds to 5.56 mmol/L."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "In the colorimetric glucose procedure, what volumes are pipetted into the 'Blank' tube?",
+        options: [
+          "1 mL working reagent + 1 mL glucose standard",
+          "1 mL working reagent + 1 mL distilled water",
+          "2 mL working reagent + 0.2 mL distilled water",
+          "1 mL distilled water + 1 mL plasma sample"
+        ],
+        answer: 1,
+        explanation: "Each tube receives 1 mL of working reagent; the blank receives 1 mL of distilled water."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "After mixing the blank, standard, and sample tubes in the glucose assay, they are incubated at:",
+        options: [
+          "25°C for 5 minutes",
+          "37°C for 10 minutes",
+          "37°C for 30 minutes",
+          "56°C for 15 minutes"
+        ],
+        answer: 1,
+        explanation: "The reaction mixture is incubated at 37°C for 10 minutes before measuring optical density."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "At what wavelength is the optical density (OD) measured in the colorimetric glucose oxidase assay, and how long is the color stable?",
+        options: [
+          "500 nm; stable for 1 hour",
+          "560 nm; stable for 30 minutes",
+          "450 nm; stable for 2 hours",
+          "620 nm; stable for 15 minutes"
+        ],
+        answer: 0,
+        explanation: "Absorbance is read at 500 nm, and the resulting pink-red quinoneimine color remains stable for 1 hour."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "A patient's plasma glucose test gives AT = 0.45, AS = 0.30, and AB = 0.05. Given CS = 100 mg/dL, what is the plasma glucose concentration?",
+        options: ["120 mg/dL", "150 mg/dL", "160 mg/dL", "180 mg/dL"],
+        answer: 2,
+        explanation: "Glucose = [(0.45 - 0.05) / (0.30 - 0.05)] × 100 = (0.40 / 0.25) × 100 = 1.6 × 100 = 160 mg/dL."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "According to the reference ranges, a fasting blood glucose level of 114 mg/dL is classified as:",
+        options: ["Normal", "Prediabetes", "Diabetes mellitus", "Hypoglycemia"],
+        answer: 1,
+        explanation: "Fasting blood glucose between 100 and 125 mg/dL is classified as prediabetes."
+      },
+      {
+        type: "MCQ",
+        topic: "Glucose Determination",
+        q: "What is the normal reference range for postprandial blood glucose?",
+        options: ["< 100 mg/dL", "< 126 mg/dL", "< 140 mg/dL", "140 – 199 mg/dL"],
+        answer: 2,
+        explanation: "Normal postprandial blood glucose is < 140 mg/dL."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Why must Universal Precautions be strictly followed for all patient blood and body fluid specimens?",
+        options: [
+          "To prevent chemical evaporation from sample tubes",
+          "Because the potential infectivity of a patient's blood cannot be known",
+          "Only when a patient is visibly jaundiced",
+          "To avoid diluting the sample with sweat"
+        ],
+        answer: 1,
+        explanation: "Universal precautions apply to all specimens because the infectious status of any patient's blood cannot be guaranteed."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "What is considered the single most important first line of defense in laboratory infection control?",
+        options: [
+          "Wearing double surgical masks",
+          "Frequent, effective hand washing",
+          "Autoclaving all glass benches",
+          "Using metal-free collection tubes"
+        ],
+        answer: 1,
+        explanation: "Frequent, effective hand washing is the first line of defense in infection control."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "How should needles be removed from evacuated blood-drawing tubes before disposal?",
+        options: [
+          "By recapping with both hands and twisting off",
+          "Using the integral needle-removing device on the sharps container without touching the needle",
+          "By bending the needle against the bench edge",
+          "By pulling it off with gloved fingers"
+        ],
+        answer: 1,
+        explanation: "Needles must be removed using the integral needle-removing device on the puncture-resistant sharps container without hand contact."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "What is the fundamental biochemical difference between serum and plasma?",
+        options: [
+          "Serum contains fibrinogen, whereas plasma does not",
+          "Plasma contains prothrombin and clotting factors including fibrinogen, whereas serum does not",
+          "Serum is obtained from anticoagulated whole blood",
+          "Plasma lacks albumin and globulins"
+        ],
+        answer: 1,
+        explanation: "Serum = Plasma minus clotting factors (fibrinogen, prothrombin, etc.), which are consumed during clot formation."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Within what timeframe should clotted blood in a plain tube be centrifuged to obtain a serum specimen?",
+        options: ["Within 5 minutes", "Within 1 hour of clotting", "After 12 hours at room temperature", "After 24 hours refrigeration"],
+        answer: 1,
+        explanation: "Blood collected in a plain tube is allowed to clot and centrifuged within one hour of clotting to obtain serum."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Which anticoagulant tube is specifically used for Erythrocyte Sedimentation Rate (ESR)?",
+        options: ["1:9 sodium citrate tube", "1:4 sodium citrate tube", "Lithium heparin tube", "Fluoride/oxalate tube"],
+        answer: 1,
+        explanation: "A 1:4 sodium citrate tube is used for ESR, whereas 1:9 sodium citrate is used for coagulation studies (PT, PTT, INR)."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Which specimen tube is used for coagulation studies such as PT, PTT, and INR?",
+        options: ["1:9 citrate tube", "1:4 citrate tube", "EDTA tube", "Plain red-top tube"],
+        answer: 0,
+        explanation: "Coagulation assays (PT, PTT, INR) require a 1:9 sodium citrate tube."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Which whole blood specimen is required for HbA1c, CBC, and G6PDH assays?",
+        options: ["Heparinized whole blood", "EDTA whole blood", "Fluoride/oxalate blood", "1:4 citrate blood"],
+        answer: 1,
+        explanation: "EDTA whole blood is used for CBC, glycosylated hemoglobin (HbA1c), and G6PDH."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "What anticoagulant is contained inside a blood culture bottle along with nutrient broth?",
+        options: [
+          "Lithium heparin",
+          "Liquoid (sodium polyanethol sulphonate)",
+          "Potassium oxalate",
+          "Disodium EDTA"
+        ],
+        answer: 1,
+        explanation: "Blood culture bottles contain liquoid (sodium polyanethol sulphonate) as an anticoagulant and bacterial growth medium."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "A reddish serum sample caused by red blood cell lysis will cause falsely elevated levels of:",
+        options: [
+          "Sodium and chloride",
+          "Potassium and lactate dehydrogenase (LDH)",
+          "Calcium and bilirubin",
+          "Triglycerides and cholesterol"
+        ],
+        answer: 1,
+        explanation: "Hemolysis releases intracellular potassium and red cell enzymes such as LDH into serum/plasma."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "A milky, whitish serum sample due to high triglyceride content is termed:",
+        options: ["Icteric", "Hemolyzed", "Lipemic", "Chylous-free"],
+        answer: 2,
+        explanation: "Lipemic serum appears whitish/milky due to elevated lipids (especially triglycerides) and interferes with most biochemical assays except lipid profile."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "What is the required fasting duration before collecting a blood sample for a lipid profile versus fasting blood glucose?",
+        options: [
+          "6–8 hours for lipid profile; 10–12 hours for glucose",
+          "10–12 hours for lipid profile; 6–8 hours for fasting blood glucose",
+          "4 hours for both tests",
+          "16 hours for both tests"
+        ],
+        answer: 1,
+        explanation: "Fasting blood glucose requires 6–8 hours of fasting, whereas a lipid profile requires 10–12 hours of fasting."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Which urine specimen is collected 30 minutes after complete emptying of the bladder and is used to test for glucose and ketones?",
+        options: [
+          "Random urine specimen",
+          "Double-voided specimen",
+          "First 10 mL voided specimen",
+          "24-hour urine specimen"
+        ],
+        answer: 1,
+        explanation: "A double-voided specimen (collected 30 minutes after completely emptying the bladder) reflects fresh renal excretion for glucose and ketones."
+      },
+      {
+        type: "MCQ",
+        topic: "Lab Safety & Specimens",
+        q: "Why are urinary analyte concentrations often reported per mole of creatinine rather than per liter of urine?",
+        options: [
+          "Creatinine is absent in normal serum",
+          "Urine volume varies widely with fluid intake, whereas daily creatinine excretion is relatively constant for a given muscle mass",
+          "Creatinine reacts directly with all colorimetric reagents",
+          "Creatinine prevents bacterial growth in urine"
+        ],
+        answer: 1,
+        explanation: "Reporting per mol of creatinine corrects for variations in urine dilution/fluid intake, as daily creatinine excretion depends mainly on muscle mass."
+      },
+      {
+        type: "MCQ",
+        topic: "Cholesterol Determination",
+        q: "What is the desirable serum cholesterol reference range in adults?",
+        options: ["< 100 mg/dL", "150 – 200 mg/dL", "200 – 240 mg/dL", "100 – 125 mg/dL"],
+        answer: 1,
+        explanation: "The desirable serum cholesterol level in adults is 150–200 mg/dL."
+      },
+      {
+        type: "MCQ",
+        topic: "Cholesterol Determination",
+        q: "Which classical chemical method is described for the colorimetric determination of serum cholesterol?",
+        options: ["Jaffe method", "Zak method", "Biuret method", "Trinder glucose oxidase method"],
+        answer: 1,
+        explanation: "The Zak method is used for colorimetric determination of serum cholesterol."
+      },
+      {
+        type: "MCQ",
+        topic: "Cholesterol Determination",
+        q: "How is the ferric chloride reagent prepared for the Zak cholesterol assay?",
+        options: [
+          "1 g of ferric chloride per 10 mL of distilled water",
+          "1 g of ferric chloride per 10 mL of glacial acetic acid",
+          "100 mg of ferric chloride per 100 mL of sulfuric acid",
+          "3 g of ferric chloride per 1 mL of ethanol"
+        ],
+        answer: 1,
+        explanation: "The ferric chloride solution consists of 1 g of ferric chloride dissolved per 10 mL of glacial acetic acid."
+      },
+      {
+        type: "MCQ",
+        topic: "Cholesterol Determination",
+        q: "In the colorimetric cholesterol procedure, what volumes of color reagent and sample are added to the 'Test' tube?",
+        options: [
+          "1 mL color reagent + 1 mL sample",
+          "2 mL color reagent + 0.2 mL sample",
+          "2 mL color reagent + 2 mL sample",
+          "0.2 mL color reagent + 2 mL sample"
+        ],
+        answer: 1,
+        explanation: "Each tube receives 2 mL of color reagent, plus 0.2 mL of sample (Test), 0.2 mL of standard (Standard), or 0.2 mL of distilled water (Blank)."
+      },
+      {
+        type: "MCQ",
+        topic: "Cholesterol Determination",
+        q: "At what wavelength is the optical density (OD) of the test and standard measured against the blank in the cholesterol assay?",
+        options: ["500 nm", "560 nm", "340 nm", "650 nm"],
+        answer: 1,
+        explanation: "Absorbance in the Zak cholesterol method is measured at 560 nm."
+      },
+      {
+        type: "MCQ",
+        topic: "Cholesterol Determination",
+        q: "In a serum cholesterol assay, AT = 0.52, AS = 0.27, AB = 0.02, and CS = 100 mg/dL. What is the serum cholesterol level?",
+        options: ["180 mg/dL", "192.5 mg/dL", "200 mg/dL", "210 mg/dL"],
+        answer: 2,
+        explanation: "Cholesterol = [(0.52 - 0.02) / (0.27 - 0.02)] × 100 = (0.50 / 0.25) × 100 = 2 × 100 = 200 mg/dL."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "On what physical principle does a laboratory centrifuge operate?",
+        options: [
+          "Beer-Lambert light absorption",
+          "Rotation around a fixed axis generating centrifugal acceleration that separates components by density and sedimentation rate",
+          "Electrical impedance across a micro-aperture",
+          "Capillary electrophoresis migration"
+        ],
+        answer: 1,
+        explanation: "A centrifuge rotates around a fixed axis to generate acceleration that sediments components according to density and sedimentation rate."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "In routine urinalysis, what is the purpose of centrifuging a urine specimen?",
+        options: [
+          "To separate plasma from red blood cells",
+          "To sediment solid material at the bottom of the tube so the supernatant can be removed for microscopic sediment examination",
+          "To sterilize bacterial pathogens",
+          "To measure specific gravity optically"
+        ],
+        answer: 1,
+        explanation: "Centrifugation sediments solid urinary elements at the bottom so the supernatant can be decanted for sediment examination."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "According to Beer's Law, the absorbance of a colored solution is directly proportional to the:",
+        options: [
+          "Wavelength of incident light",
+          "Concentration of the absorbing species",
+          "Transmittance percentage",
+          "Volume of the blank tube"
+        ],
+        answer: 1,
+        explanation: "Beer's law states that absorbance is directly proportional to the concentration of the absorbing species."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "According to Lambert's Law, the absorbance of a solution is directly proportional to the:",
+        options: [
+          "Path length through the sample",
+          "Temperature of the cuvette",
+          "Intensity of the light source",
+          "Concentration of distilled water"
+        ],
+        answer: 0,
+        explanation: "Lambert's law states that absorbance is directly proportional to the optical path length through the sample."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "What is the correct sequence of optical components in a single-beam spectrophotometer?",
+        options: [
+          "Source → Entrance slit → Dispersion device → Exit slit → Sample (cuvette) → Detector",
+          "Source → Sample → Entrance slit → Detector → Exit slit",
+          "Detector → Monochromator → Sample → Source",
+          "Entrance slit → Source → Sample → Dispersion device → Detector"
+        ],
+        answer: 0,
+        explanation: "Light passes from the Source through the Monochromator (Entrance slit → Dispersion device → Exit slit), then through the Sample cuvette to the Detector."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "Which three components together make up the monochromator of a spectrophotometer?",
+        options: [
+          "Light source, cuvette, and galvanometer",
+          "Entrance slit, dispersion device, and exit slit",
+          "Sample holder, detector, and display screen",
+          "Tungsten lamp, filter wheel, and rotor"
+        ],
+        answer: 1,
+        explanation: "The monochromator consists of the entrance slit, dispersion device (prism/grating), and exit slit."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "What is the transparent container that holds the liquid sample inside a spectrophotometer called?",
+        options: ["Test tube", "Cuvette", "Petri dish", "Capillary pipette"],
+        answer: 1,
+        explanation: "The isolated narrow light beam passes through the solution inside a transparent container called a cuvette."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "What is the correct step-by-step reading technique when operating a spectrophotometer?",
+        options: [
+          "Read test → Read standard → Set zero with blank",
+          "Set zero absorbance with blank → Read standard solution → Read test solution",
+          "Read standard → Set zero with blank → Read test",
+          "Set zero with test → Read blank → Read standard"
+        ],
+        answer: 1,
+        explanation: "First set the instrument to zero absorbance using the appropriate blank, then read the standard solution, and finally read the test solution."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "Which spectrum region is utilized in spectrophotometry to quantify DNA and RNA?",
+        options: ["Infrared (IR)", "Ultraviolet (UV)", "Microwave", "Radiofrequency"],
+        answer: 1,
+        explanation: "UV spectrophotometry is used for the quantification of nucleic acids (DNA and RNA)."
+      },
+      {
+        type: "MCQ",
+        topic: "Laboratory Instruments",
+        q: "Which optical technique estimates the relative number of bacteria in a liquid culture by measuring light scattering/cloudiness?",
+        options: ["Fluorometry", "Turbidimetry", "Flame emission", "Refractometry"],
+        answer: 1,
+        explanation: "Turbidimetry estimates the relative number of bacteria by measuring culture turbidity."
+      },
+      {
+        type: "TF",
+        topic: "Glucose Determination",
+        q: "Results obtained by the glucose oxidase method may be up to 5 mg/dL lower than the true blood glucose value.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. The glucose oxidase method selectively measures glucose and may yield values up to 5 mg/dL lower than the true value."
+      },
+      {
+        type: "TF",
+        topic: "Glucose Determination",
+        q: "A fasting blood glucose concentration of 126 mg/dL (7.0 mmol/L) or higher falls into the prediabetes category.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Prediabetes fasting blood glucose is 100–125 mg/dL; ≥ 126 mg/dL (7.0 mmol/L) indicates diabetes."
+      },
+      {
+        type: "TF",
+        topic: "Glucose Determination",
+        q: "In the colorimetric glucose procedure, the pink-red color formed at 500 nm is stable for 1 hour.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. After incubating at 37°C for 10 minutes, OD is read at 500 nm and the pink-red color remains stable for 1 hour."
+      },
+      {
+        type: "TF",
+        topic: "Glucose Determination",
+        q: "A postprandial blood glucose value of ≥ 200 mg/dL indicates diabetes.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Postprandial blood glucose < 140 mg/dL is normal, 140–199 mg/dL is prediabetes, and ≥ 200 mg/dL is diabetes."
+      },
+      {
+        type: "TF",
+        topic: "Glucose Determination",
+        q: "The cholesterol standard concentration (100 mg/dL) is the same numerical mg/dL concentration as the glucose standard (100 mg/dL).",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Both the glucose standard (100 mg/dL, or 5.56 mmol/L) and cholesterol standard (100 mg per 100 mL) are 100 mg/dL."
+      },
+      {
+        type: "TF",
+        topic: "Lab Safety & Specimens",
+        q: "Eating food, drinking beverages, or chewing gum is strictly prohibited in the laboratory.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Food, drinks, and gum are not permitted in laboratory areas, nor should lab glassware be used for food or beverages."
+      },
+      {
+        type: "TF",
+        topic: "Lab Safety & Specimens",
+        q: "Sharps containers are puncture-proof and may be safely overfilled to maximize capacity.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Sharps containers are puncture-resistant (not puncture-proof), single-use, and must never be forced or overfilled past the fill line."
+      },
+      {
+        type: "TF",
+        topic: "Lab Safety & Specimens",
+        q: "Blood samples for measurement of blood gases (ABGs) are normally collected as arterial samples in a heparinized syringe.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Apart from blood gases which require arterial samples, blood specimens are usually venous."
+      },
+      {
+        type: "TF",
+        topic: "Lab Safety & Specimens",
+        q: "In an icteric sample (greenish-yellow due to high bilirubin), kinetic creatinine is unaffected and should be measured by direct dilution.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. High bilirubin interferes with colorimetric tests and kinetic creatinine, which should be measured by the deproteinization method."
+      },
+      {
+        type: "TF",
+        topic: "Lab Safety & Specimens",
+        q: "Blood samples should not be drawn from an arm connected to an intravenous drip or cannula.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Drawing blood from an IV drip site or an arm with a cannula is an inappropriate sampling site error."
+      },
+      {
+        type: "TF",
+        topic: "Lab Safety & Specimens",
+        q: "For a 24-hour urine collection starting at 8:00 AM, the first voided sample at 8:00 AM is discarded and the last void at 8:00 AM the next day is included.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Discard the initial 8:00 AM void, collect all urine over the next 24 hours, and include the 8:00 AM void on the following day."
+      },
+      {
+        type: "TF",
+        topic: "Cholesterol Determination",
+        q: "In the Zak cholesterol method, sterols in acetic acid produce a red color in the presence of ferric chloride and sulfuric acid.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. That is the chemical principle of the Zak colorimetric method for cholesterol."
+      },
+      {
+        type: "TF",
+        topic: "Cholesterol Determination",
+        q: "In the Zak cholesterol procedure, tubes are allowed to stand for 20–30 minutes before measuring optical density at 560 nm.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. After mixing by repeated inversion, tubes stand for 20–30 minutes and are read at 560 nm against the blank."
+      },
+      {
+        type: "TF",
+        topic: "Cholesterol Determination",
+        q: "For serum cholesterol testing, serum or plasma should be separated from blood cells as soon as possible.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Serum or plasma may be used and must be separated from blood cells promptly."
+      },
+      {
+        type: "TF",
+        topic: "Cholesterol Determination",
+        q: "In the Zak cholesterol procedure, 2 mL of color reagent and 1 mL of sample are added to the test tube.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Each tube receives 2 mL of color reagent and 0.2 mL of sample (or 0.2 mL standard / 0.2 mL distilled water)."
+      },
+      {
+        type: "TF",
+        topic: "Laboratory Instruments",
+        q: "A centrifuge separates components of different densities and sedimentation rates by rotating around a fixed axis.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Rotational acceleration generates centrifugal force that sediments components based on density and sedimentation rate."
+      },
+      {
+        type: "TF",
+        topic: "Laboratory Instruments",
+        q: "Centrifugation is used exclusively in clinical chemistry and has no role in DNA preparation or organelle isolation.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Centrifugation is also used for DNA extraction/preparation, chemical separation, and isolating cell organelles, ribosomes, and enveloped viruses."
+      },
+      {
+        type: "TF",
+        topic: "Laboratory Instruments",
+        q: "In a spectrophotometer, the detector converts transmitted light energy into electrical energy that is read as absorbance.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Light transmitted through the sample hits the detector, which converts light energy into an electrical signal proportional to absorbance."
+      },
+      {
+        type: "TF",
+        topic: "Laboratory Instruments",
+        q: "A conventional colorimeter measures absorbance/transmittance across continuously selected wavelengths, whereas a spectrophotometer only measures within fixed color ranges.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. It is the reverse: a spectrophotometer measures across selected wavelengths, while a conventional colorimeter measures within specific color ranges."
+      },
+      {
+        type: "TF",
+        topic: "Laboratory Instruments",
+        q: "Spectrophotometry is used to measure enzyme reaction rates such as ALT and AST activity.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Measuring enzyme reaction rates, including ALT and AST activity, is a key clinical application of spectrophotometry."
+      }
+    ];
+
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let flagged = new Array(questions.length).fill(false);
+    let currentFilter = 'all';
+    let totalSeconds = 40 * 60;
+    let timerInterval = null;
+    let examSubmitted = false;
+
+    function startExam() {
+      document.getElementById('startScreen').classList.remove('active');
+      document.getElementById('examScreen').classList.add('active');
+      document.getElementById('timerBox').style.display = 'flex';
+      renderQuestion();
+      renderNavigator();
+      startTimer();
+    }
+
+    function startTimer() {
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        totalSeconds--;
+        updateTimerUI();
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timerDisplay').textContent = formatted;
+      if (totalSeconds <= 300) {
+        document.getElementById('timerBox').classList.add('danger');
+      }
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      const isTF = item.type === 'TF';
+
+      document.getElementById('qNumberLabel').textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      document.getElementById('qTypeLabel').textContent = isTF ? 'True or False' : 'Multiple Choice (MCQ)';
+      document.getElementById('qTopicLabel').textContent = item.topic;
+      document.getElementById('qText').textContent = item.q;
+
+      const letters = isTF ? ['T', 'F'] : ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('optionsContainer');
+      container.className = isTF ? 'options-list tf-grid' : 'options-list';
+      container.innerHTML = '';
+
+      item.options.forEach((optText, idx) => {
+        const div = document.createElement('div');
+        div.className = `option-item ${userAnswers[currentIdx] === idx ? 'selected' : ''}`;
+        div.onclick = () => selectOption(idx);
+        div.innerHTML = `
+          <div class="option-letter">${letters[idx]}</div>
+          <div>${optText}</div>
+        `;
+        container.appendChild(div);
+      });
+
+      const flagBtn = document.getElementById('flagBtn');
+      const flagText = document.getElementById('flagBtnText');
+      if (flagged[currentIdx]) {
+        flagBtn.classList.add('active');
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.classList.remove('active');
+        flagText.textContent = 'Flag for Review';
+      }
+
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('nextBtn').textContent = currentIdx === questions.length - 1 ? 'Review & Submit' : 'Next →';
+
+      updateStats();
+      renderNavigator();
+    }
+
+    function selectOption(optIdx) {
+      userAnswers[currentIdx] = optIdx;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      flagged[currentIdx] = !flagged[currentIdx];
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        openSubmitModal();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIdx = idx;
+      renderQuestion();
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigatorGrid');
+      grid.innerHTML = '';
+
+      questions.forEach((_, idx) => {
+        const isAnswered = userAnswers[idx] !== null;
+        const isFlagged = flagged[idx];
+
+        if (currentFilter === 'answered' && !isAnswered) return;
+        if (currentFilter === 'unanswered' && isAnswered) return;
+        if (currentFilter === 'flagged' && !isFlagged) return;
+
+        const btn = document.createElement('button');
+        btn.className = 'q-dot';
+        if (idx === currentIdx) btn.classList.add('current');
+        if (isAnswered) btn.classList.add('answered');
+        if (isFlagged) btn.classList.add('flagged');
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpTo(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const flaggedCount = flagged.filter(Boolean).length;
+      const remainingCount = questions.length - answeredCount;
+
+      document.getElementById('answeredCounter').textContent = `${answeredCount}/${questions.length}`;
+      document.getElementById('statAnswered').textContent = answeredCount;
+      document.getElementById('statRemaining').textContent = remainingCount;
+      document.getElementById('statFlagged').textContent = flaggedCount;
+    }
+
+    function openSubmitModal() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      const msg = unanswered > 0
+        ? `You still have ${unanswered} unanswered question(s). Are you sure you want to submit now?`
+        : `All 60 questions (40 MCQ + 20 True/False) have been answered. Ready to submit and view your score?`;
+      document.getElementById('modalSummaryText').textContent = msg;
+      document.getElementById('submitModal').classList.add('active');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.remove('active');
+    }
+
+    function finishExam(autoSubmitted = false) {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      clearInterval(timerInterval);
+      closeSubmitModal();
+
+      document.getElementById('examScreen').classList.remove('active');
+      document.getElementById('timerBox').style.display = 'none';
+      document.getElementById('resultsScreen').classList.add('active');
+
+      const nameInput = document.getElementById('studentName').value.trim();
+      document.getElementById('resultStudentName').textContent = nameInput ? `Candidate: ${nameInput}` : 'Candidate Performance Report';
+      document.getElementById('resultStatusBadge').textContent = autoSubmitted ? 'Time Expired — Auto Submitted' : 'Exam Completed';
+
+      const elapsed = (40 * 60) - Math.max(0, totalSeconds);
+      const eMins = Math.floor(elapsed / 60);
+      const eSecs = elapsed % 60;
+      document.getElementById('resultTimeSpent').textContent = `Time Taken: ${eMins} min ${eSecs} sec`;
+
+      let score = 0;
+      const topicStats = {};
+
+      questions.forEach((item, idx) => {
+        if (!topicStats[item.topic]) {
+          topicStats[item.topic] = { correct: 0, total: 0 };
+        }
+        topicStats[item.topic].total++;
+
+        if (userAnswers[idx] === item.answer) {
+          score++;
+          topicStats[item.topic].correct++;
+        }
+      });
+
+      const pct = Math.round((score / questions.length) * 100);
+      document.getElementById('finalScoreText').textContent = `${score}/${questions.length}`;
+      document.getElementById('finalPercentText').textContent = `${pct}%`;
+
+      const breakdownDiv = document.getElementById('topicBreakdown');
+      breakdownDiv.innerHTML = '';
+
+      Object.entries(topicStats).forEach(([topic, data]) => {
+        const tPct = Math.round((data.correct / data.total) * 100);
+        const card = document.createElement('div');
+        card.className = 'topic-stat-card';
+        card.innerHTML = `
+          <h4>${topic}</h4>
+          <div class="stat-val">${data.correct} / ${data.total} (${tPct}%)</div>
+        `;
+        breakdownDiv.appendChild(card);
+      });
+
+      renderReview('all');
+    }
+
+    function renderReview(filterType) {
+      const container = document.getElementById('reviewContainer');
+      container.innerHTML = '';
+
+      questions.forEach((item, idx) => {
+        const isTF = item.type === 'TF';
+        const letters = isTF ? ['T', 'F'] : ['A', 'B', 'C', 'D'];
+        const userAns = userAnswers[idx];
+        const isCorrect = userAns === item.answer;
+
+        if (filterType === 'wrong' && isCorrect) return;
+        if (filterType === 'flagged' && !flagged[idx]) return;
+
+        const card = document.createElement('div');
+        card.className = `review-card ${isCorrect ? 'correct' : 'wrong'}`;
+
+        let optsHtml = '';
+        item.options.forEach((opt, oIdx) => {
+          let cls = 'review-opt';
+          let tag = '';
+          if (oIdx === item.answer) {
+            cls += ' is-correct';
+            tag = ' ✓ (Correct Answer)';
+          } else if (oIdx === userAns && userAns !== item.answer) {
+            cls += ' is-wrong';
+            tag = ' ✗ (Your Answer)';
+          }
+          optsHtml += `<div class="${cls}"><strong>${letters[oIdx]}.</strong> ${opt}${tag}</div>`;
+        });
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; color:var(--muted);">
+            <strong>Question ${idx + 1} • ${isTF ? 'True/False' : 'MCQ'} • ${item.topic}</strong>
+            <span style="font-weight:700; color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+              ${isCorrect ? 'Correct' : (userAns === null ? 'Unanswered' : 'Incorrect')}
+            </span>
+          </div>
+          <div style="font-weight:600; font-size:16px; margin-bottom:10px;">${item.q}</div>
+          ${optsHtml}
+          <div class="explanation-box"><strong>Explanation:</strong> ${item.explanation}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('examScreen').classList.contains('active')) return;
+      if (document.getElementById('submitModal').classList.contains('active')) return;
+
+      const item = questions[currentIdx];
+      const key = e.key.toLowerCase();
+
+      if (key === 'arrowright') nextQuestion();
+      else if (key === 'arrowleft') prevQuestion();
+      else if (item.type === 'TF') {
+        if (key === 't' || key === '1') selectOption(0);
+        else if (key === 'f' || key === '2') selectOption(1);
+      } else {
+        if (key === 'a' || key === '1') selectOption(0);
+        else if (key === 'b' || key === '2') selectOption(1);
+        else if (key === 'c' || key === '3') selectOption(2);
+        else if (key === 'd' || key === '4') selectOption(3);
+      }
+    });
+  </script>
+</body>
+</html>
